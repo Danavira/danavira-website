@@ -7,7 +7,7 @@ tags:
 cover:
   src: ../../../assets/writing/pasted-image-1796704968023.webp
   alt: The broken end of the pipe connected to the washing machine.
-draft: true
+draft: false
 ---
 
 The day before, strong winds and light showers had blown my umbrella (which was hanging from a hook meant for laundry or a curtain rod) behind my washing machine. The whole balcony was pretty dirty (not from dust; it’s more like a patch of road had found its way onto my balcony), so I waited to retrieve it until right before taking a shower. While leaning over the washing machine to reach it, the pipe connecting the machine to the apartment's water supply snapped under the weight of my body, and water began spraying everywhere from the broken end.
