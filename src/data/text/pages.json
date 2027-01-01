@@ -1,0 +1,30 @@
+{
+  "projects": {
+    "title": "Projects",
+    "description": "Case studies of infrastructure and data platforms I have built and run."
+  },
+  "journal": {
+    "title": "Journal",
+    "description": "Life in Tokyo, work and what I have been up to lately, with photos."
+  },
+  "writing": {
+    "title": "Blog",
+    "description": "Writing on tech, work and life in Japan."
+  },
+  "certifications": {
+    "title": "Certifications",
+    "description": "Kubernetes, AWS and language certifications, each with its credential ID and a way to verify it.",
+    "verifyHint": "Linux Foundation and AWS credentials are verified on the issuer’s site with the credential ID and the surname Danavira."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "How to reach Yasa Danavira about data and platform engineering roles or projects.",
+    "lead": "Email is the best way to reach me. I usually reply within a couple of days.",
+    "elsewhere": "Elsewhere"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist.",
+    "back": "Go to the home page"
+  }
+}

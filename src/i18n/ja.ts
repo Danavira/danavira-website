@@ -23,7 +23,8 @@ export const ja: Dictionary = {
     allProjects: 'すべてのプロジェクト',
     writing: '最新の記事',
     allWriting: 'すべての記事',
-    contact: 'リンク',
+    lately: '最近',
+    allUpdates: 'すべての記録',
     allCertifications: 'すべての資格',
     about: '自己紹介',
     facts: {
@@ -47,8 +48,6 @@ export const ja: Dictionary = {
   journal: {
     title: '日記',
     description: '東京での暮らし、仕事、最近のことを写真と一緒に。',
-    lately: '最近',
-    all: 'すべての記録',
     back: '日記',
   },
   writingIndex: {

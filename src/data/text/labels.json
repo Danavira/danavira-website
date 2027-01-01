@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "homelab": "Homelab",
+    "writing": "Blog",
+    "cv": "Resume",
+    "certifications": "Certifications",
+    "contact": "Contact",
+    "journal": "Journal"
+  },
+  "links": {
+    "cv": "Resume",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "readCaseStudy": "Read the case study",
+  "source": "Source"
+}

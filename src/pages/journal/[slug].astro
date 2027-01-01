@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const dict = t('en').journal;
+const dict = t('en').home;
 const slug = journalSlug(entry);
 ---
 
@@ -27,7 +27,7 @@ const slug = journalSlug(entry);
   <div class="container wide">
     <JournalEntry entry={entry} standalone />
     <a class="arrow-link back" href="/journal/">
-      {dict.all}
+      {dict.allUpdates}
     </a>
   </div>
 </BaseLayout>

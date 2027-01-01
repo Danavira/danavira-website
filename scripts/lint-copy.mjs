@@ -67,7 +67,10 @@ for (const file of files) {
   } catch {
     continue;
   }
-  const isContent = rel.startsWith('src/content/') || rel === 'src/site.config.ts';
+  const isContent =
+    rel.startsWith('src/content/') ||
+    rel.startsWith('src/data/text/') ||
+    rel === 'src/data/site.json';
   if (rel.endsWith('.mdx')) {
     for (const m of text.matchAll(MERMAID_BLOCK)) {
       if (!/^\s*accDescr\s*[:{]/m.test(m[1] ?? '')) {

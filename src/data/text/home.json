@@ -1,0 +1,19 @@
+{
+  "credentials": "Certifications",
+  "allCertifications": "All certifications",
+  "about": "About",
+  "facts": {
+    "now": "Now",
+    "based": "Based in",
+    "studied": "Studied",
+    "languages": "Languages"
+  },
+  "fullResume": "Full resume",
+  "lately": "Lately",
+  "allUpdates": "All updates",
+  "featured": "Featured case study",
+  "projects": "Projects",
+  "allProjects": "All projects",
+  "writing": "Latest posts",
+  "allWriting": "All posts"
+}

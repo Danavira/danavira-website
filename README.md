@@ -97,7 +97,20 @@ Alt text is required everywhere: the schema rejects an empty `alt`, and `lint-co
 
 ## Writing a post (CMS, no code)
 
-Posts, certifications, the resume and the home page copy are editable in the browser at **https://danavira.com/admin/** (Sveltia CMS). Every save is a commit to `main`. The Image workflow turns it into a new `:sha-<short>` image, Argo CD Image Updater commits that tag to `data-platform-manifests`, and Argo CD rolls it out, so a save is live in about ten minutes.
+Site content, apart from a few small interface labels and the cluster map, is editable in the browser at **https://danavira.com/admin/** (Sveltia CMS). Every save is a commit to `main`. The Image workflow turns it into a new `:sha-<short>` image, Argo CD Image Updater commits that tag to `data-platform-manifests`, and Argo CD rolls it out, so a save is live in about ten minutes.
+
+| To change                                                     | Open in `/admin/`                       |
+| ------------------------------------------------------------- | --------------------------------------- |
+| Home page name, identity line, bio, About text                | Home page, Intro and About              |
+| Home page headings and "All ..." links                        | Home page, Headings and links           |
+| Project cards and case studies, including the homelab         | Projects                                |
+| Certifications on the home page                               | Certifications, tick Featured           |
+| "Now" and "Languages" beside About                            | Resume (current role, Spoken languages) |
+| Email, GitHub, LinkedIn, location, education on the home page | Site settings                           |
+| Menu, button and footer link labels                           | Site text, Menu and link labels         |
+| Titles and intros of the other pages                          | Site text, Page titles and intros       |
+
+Case studies are edited as Markdown source, because a rich text editor would break their imports and components. Always set `draft` in a project file: the CMS treats a missing value as a draft and would unpublish the project on its next save.
 
 One-time sign-in setup:
 
@@ -153,7 +166,7 @@ Japanese pages exist only where a Japanese source file exists. Nothing is machin
 2. Translate the frontmatter and body. For projects, use the Japanese required headings from `src/i18n/ja.ts` (`project.requiredSections`): `背景`, `アーキテクチャ`, `設計判断とトレードオフ`, `障害と対応`, `成果`.
 3. Build. The page appears under `/ja/...`, the language switcher appears on both versions, and `hreflang` links are added.
 
-Start with `src/content/pages/ja/home.mdx`: it turns on `/ja/`. Interface labels (nav, buttons) are in `src/i18n/ja.ts`; review them before publishing the first Japanese page. Where a Japanese page does not exist, Japanese nav links fall back to the English page.
+Start with `src/content/pages/ja/home.mdx`: it turns on `/ja/`. English headings and labels are in `src/data/text/` and editable in the CMS. Japanese ones are in `src/i18n/ja.ts`; review them before publishing the first Japanese page. Where a Japanese page does not exist, Japanese nav links fall back to the English page.
 
 ## The resume and certifications
 
@@ -173,7 +186,7 @@ Never publish a document that shows an ID number, date of birth, phone number or
 
 ## Site details
 
-Name, job title, email, links and work authorization live in `src/site.config.ts`. They feed the header, footer, contact page, CV and the JSON-LD `Person` schema.
+Name, job title, email, links and work authorization live in `src/data/site.json` (Site settings in the CMS), validated by `src/site.config.ts`. They feed the header, footer, contact page, CV and the JSON-LD `Person` schema.
 
 OG images are generated per page at build time (`src/pages/og/[...route].ts`). They use a subset of Noto Sans JP (`src/assets/fonts/`, SIL Open Font License) so Japanese titles render; the font is never sent to browsers. To rebuild it:
 
