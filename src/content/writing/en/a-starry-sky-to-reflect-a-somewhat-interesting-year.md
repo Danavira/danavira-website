@@ -1,5 +1,5 @@
 ---
-title: A Starry Sky To Reflect A Somewhat Interesting Year
+title: A Starry Night Sky To Reflect A Somewhat Interesting Year
 description: Recapping the year I've had, without making it too personal or going too in-detail.
 pubDate: 2026-12-30
 cover:
