@@ -23,7 +23,7 @@ const linkedin = site.linkedin.replace(/^https:\/\/(www\.)?/, '');
     <p class="email">
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </p>
-    <p class="muted">{site.availability}</p>
+    {site.availability && <p class="muted">{site.availability}</p>}
 
     <h2>{dict.contact.elsewhere}</h2>
     <dl>

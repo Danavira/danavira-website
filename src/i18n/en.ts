@@ -1,38 +1,18 @@
+// English text. Headings, menu labels and page intros come from src/data/text/,
+// which the CMS at /admin/ edits (Home page, Site text). What is written out
+// below is small interface wording and text the build depends on.
+import home from '../data/text/home.json';
+import labels from '../data/text/labels.json';
+import pages from '../data/text/pages.json';
+
 export const en = {
   skipToContent: 'Skip to content',
-  nav: {
-    label: 'Main',
-    home: 'Home',
-    projects: 'Projects',
-    homelab: 'Homelab',
-    writing: 'Blog',
-    cv: 'Resume',
-    certifications: 'Certifications',
-    contact: 'Contact',
-    journal: 'Journal',
-  },
+  nav: { label: 'Main', ...labels.nav },
   langSwitch: { label: '日本語', hreflang: 'ja' },
-  home: {
-    credentials: 'Certifications',
-    featured: 'Featured case study',
-    projects: 'Projects',
-    allProjects: 'All projects',
-    writing: 'Latest posts',
-    allWriting: 'All posts',
-    contact: 'Links',
-    allCertifications: 'All certifications',
-    about: 'About',
-    facts: {
-      now: 'Now',
-      based: 'Based in',
-      studied: 'Studied',
-      languages: 'Languages',
-    },
-    fullResume: 'Full resume',
-  },
-  links: { cv: 'Resume', github: 'GitHub', linkedin: 'LinkedIn', email: 'Email' },
+  home,
+  links: labels.links,
   project: {
-    readCaseStudy: 'Read the case study',
+    readCaseStudy: labels.readCaseStudy,
     stack: 'Stack',
     // Every case study must contain these h2 headings, in any order. The build
     // fails if one is missing so the template cannot drift.
@@ -44,20 +24,10 @@ export const en = {
       'Results',
     ],
   },
-  projectsIndex: {
-    title: 'Projects',
-    description: 'Case studies of infrastructure and data platforms I have built and run.',
-  },
-  journal: {
-    title: 'Journal',
-    description: 'Life in Tokyo, work and what I have been up to lately, with photos.',
-    lately: 'Lately',
-    all: 'All updates',
-    back: 'Journal',
-  },
+  projectsIndex: pages.projects,
+  journal: { ...pages.journal, back: 'Journal' },
   writingIndex: {
-    title: 'Blog',
-    description: 'Writing on tech, work and life in Japan.',
+    ...pages.writing,
     tags: 'Tags',
     allPosts: 'All posts',
     taggedTitle: (tag: string) => `Posts tagged “${tag}”`,
@@ -75,9 +45,7 @@ export const en = {
     graduated: 'Graduated',
   },
   certifications: {
-    title: 'Certifications',
-    description:
-      'Kubernetes, AWS and language certifications, each with its credential ID and a way to verify it.',
+    ...pages.certifications,
     categories: {
       kubernetes: 'Kubernetes and cloud native',
       cloud: 'Cloud',
@@ -90,22 +58,10 @@ export const en = {
     verify: 'Verify',
     credly: 'Credly badge',
     pdf: 'Certificate (PDF)',
-    verifyHint:
-      'Linux Foundation and AWS credentials are verified on the issuer’s site with the credential ID and the surname Danavira.',
   },
-  contact: {
-    title: 'Contact',
-    description:
-      'How to reach Yasa Danavira about data and platform engineering roles or projects.',
-    lead: 'Email is the best way to reach me. I usually reply within a couple of days.',
-    elsewhere: 'Elsewhere',
-  },
-  notFound: {
-    title: 'Page not found',
-    description: 'This page does not exist.',
-    back: 'Go to the home page',
-  },
-  footer: { source: 'Source' },
+  contact: pages.contact,
+  notFound: pages.notFound,
+  footer: { source: labels.source },
 };
 
 export type Dictionary = typeof en;

@@ -52,6 +52,159 @@ slug:
   clean_accents: true
 
 collections:
+  - name: home
+    label: Home page
+    description: >-
+      The wording of danavira.com. Lists on the home page come from elsewhere:
+      certifications (Featured only), the latest Journal entry, Projects, Blog posts,
+      the current role and spoken languages (Resume), links and location (Site settings).
+    files:
+      - name: home
+        label: Intro and About
+        file: src/content/pages/en/home.mdx
+        format: frontmatter
+        fields:
+          - { name: title, label: Name, widget: string }
+          - { name: identity, label: One-line identity, widget: string }
+          - {
+              name: description,
+              label: Search description,
+              widget: text,
+              pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+            }
+          - {
+              name: body,
+              label: Bio,
+              widget: markdown,
+              hint: 'Plain text and links. The build rejects em dashes, and { or < in the text breaks it.',
+            }
+          - name: about
+            label: About me
+            widget: text
+            required: false
+            hint: Shown in the About section of the home page. Plain text; leave a blank line between paragraphs.
+      - name: home-headings
+        label: Headings and links
+        file: src/data/text/home.json
+        fields:
+          - { name: credentials, label: Certifications heading, widget: string }
+          - { name: allCertifications, label: Certifications link, widget: string }
+          - { name: about, label: About heading, widget: string }
+          - name: facts
+            label: Labels beside About
+            widget: object
+            fields:
+              - { name: now, label: Current role, widget: string }
+              - { name: based, label: Location, widget: string }
+              - { name: studied, label: Education, widget: string }
+              - { name: languages, label: Languages, widget: string }
+          - { name: fullResume, label: Resume link, widget: string }
+          - { name: lately, label: Journal heading, widget: string }
+          - { name: allUpdates, label: Journal link, widget: string }
+          - { name: featured, label: Featured project heading, widget: string }
+          - { name: projects, label: Projects heading, widget: string }
+          - { name: allProjects, label: Projects link, widget: string }
+          - { name: writing, label: Blog heading, widget: string }
+          - { name: allWriting, label: Blog link, widget: string }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Case studies at danavira.com/projects/<slug>/. The home page shows the featured one and the next three by order.
+    folder: src/content/projects/en
+    path: '{{slug}}'
+    extension: mdx
+    format: frontmatter
+    create: true
+    sortable_fields: [order, title]
+    media_folder: ../../../assets/projects
+    public_folder: ../../../assets/projects
+    summary: '{{title}}{{featured | ternary(" · featured", "")}}{{draft | ternary(" · draft", "")}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: description
+        label: Description
+        widget: text
+        hint: One or two sentences, at most 200 characters. Used on the home page card, search results and link previews.
+        pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer']
+      - name: featured
+        label: Featured
+        widget: boolean
+        default: false
+        hint: The large project on the home page, published at /homelab/. Only one project can be featured or the build fails.
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        default: 100
+        hint: Lower numbers come first.
+      - {
+          name: stack,
+          label: Stack,
+          widget: list,
+          min: 1,
+          hint: Tools shown on the card. At least one.,
+        }
+      - name: architecture
+        label: Architecture diagram
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - {
+              name: alt,
+              label: Alt text,
+              widget: string,
+              hint: Describe the image for someone who cannot see it. Required.,
+            }
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - {
+              name: alt,
+              label: Alt text,
+              widget: string,
+              hint: Describe the image for someone who cannot see it. Required.,
+            }
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        summary: '{{label}}'
+        fields:
+          - { name: label, label: Label, widget: string }
+          - {
+              name: href,
+              label: URL,
+              widget: string,
+              pattern: ['^https?://.+', 'Start with https://'],
+            }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        hint: Untick and save to publish.
+      # A plain text box, not the rich text editor: case studies are MDX with
+      # imports, components and Mermaid, which a rich text editor would rewrite.
+      - name: body
+        label: Case study (Markdown source)
+        widget: text
+        default: |
+          ## Context
+
+          ## Architecture
+
+          ## Decisions and tradeoffs
+
+          ## What broke and how I fixed it
+
+          ## Results
+        hint: 'Keep the five ## headings, the build fails without them. Leave import lines and tags like <ClusterMap /> as they are. No em dashes.'
+
   - name: posts
     label: Blog posts
     label_singular: Blog post
@@ -326,28 +479,9 @@ collections:
                   pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'YYYY-MM'],
                 }
 
-  - name: pages
-    label: Page copy
+  - name: text
+    label: Site text
     files:
-      - name: home
-        label: Home page
-        file: src/content/pages/en/home.mdx
-        format: frontmatter
-        fields:
-          - { name: title, label: Name, widget: string }
-          - { name: identity, label: One-line identity, widget: string }
-          - {
-              name: description,
-              label: Search description,
-              widget: text,
-              pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
-            }
-          - { name: body, label: Bio, widget: markdown }
-          - name: about
-            label: About me
-            widget: text
-            required: false
-            hint: Shown in the About section of the home page. Plain text; leave a blank line between paragraphs.
       - name: cv
         label: Resume summary
         file: src/content/pages/en/cv.mdx
@@ -361,3 +495,155 @@ collections:
               pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
             }
           - { name: body, label: Summary, widget: markdown }
+      - name: pages
+        label: Page titles and intros
+        file: src/data/text/pages.json
+        fields:
+          - name: projects
+            label: Projects page
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+          - name: journal
+            label: Journal page
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+          - name: writing
+            label: Blog page
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+          - name: certifications
+            label: Certifications page
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+              - { name: verifyHint, label: How to verify, widget: text }
+          - name: contact
+            label: Contact page
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+              - { name: lead, label: Intro, widget: text }
+              - { name: elsewhere, label: Other links heading, widget: string }
+          - name: notFound
+            label: Page not found
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: description,
+                  label: Search description,
+                  widget: text,
+                  pattern: ['^[\s\S]{1,200}$', 'Keep it to 200 characters or fewer'],
+                }
+              - { name: back, label: Home link, widget: string }
+      - name: labels
+        label: Menu and link labels
+        file: src/data/text/labels.json
+        fields:
+          - name: nav
+            label: Menu
+            widget: object
+            fields:
+              - { name: home, label: Home, widget: string }
+              - { name: projects, label: Projects, widget: string }
+              - { name: homelab, label: Homelab, widget: string }
+              - { name: writing, label: Blog, widget: string }
+              - { name: cv, label: Resume, widget: string }
+              - { name: certifications, label: Certifications, widget: string }
+              - { name: contact, label: Contact, widget: string }
+              - { name: journal, label: Journal, widget: string }
+          - name: links
+            label: Home page buttons and footer links
+            widget: object
+            fields:
+              - { name: cv, label: Resume, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: github, label: GitHub, widget: string }
+              - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: readCaseStudy, label: Project card link, widget: string }
+          - { name: source, label: Footer source code link, widget: string }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Name, links and location
+        file: src/data/site.json
+        fields:
+          - {
+              name: name,
+              label: Name,
+              widget: string,
+              hint: 'Header, footer, browser tab and resume. The big heading on the home page is under Home page, Intro and About.',
+            }
+          - {
+              name: jobTitle,
+              label: Job title,
+              widget: string,
+              hint: 'Browser tab, resume and link previews. The line above your name on the home page is under Home page, Intro and About.',
+            }
+          - { name: location, label: Location, widget: string, hint: City only. }
+          - {
+              name: email,
+              label: Email,
+              widget: string,
+              pattern: ['^[^@ ]+@[^@ ]+$', 'Enter an email address'],
+            }
+          - {
+              name: github,
+              label: GitHub URL,
+              widget: string,
+              pattern: ['^https://.+', 'Start with https://'],
+            }
+          - {
+              name: linkedin,
+              label: LinkedIn URL,
+              widget: string,
+              pattern: ['^https://.+', 'Start with https://'],
+            }
+          - {
+              name: availability,
+              label: Work authorization,
+              widget: string,
+              required: false,
+              hint: Shown on the contact page. Leave empty to hide it.,
+            }
+          - name: education
+            label: Education on the home page
+            widget: object
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string }
